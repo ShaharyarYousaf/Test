@@ -1,0 +1,418 @@
+:root {
+    /* Brand Colors - Easy to customize */
+    --primary-color: #4f46e5;
+    /* Indigo 600 */
+    --primary-hover: #4338ca;
+    /* Indigo 700 */
+    --primary-focus-ring: rgba(79, 70, 229, 0.25);
+
+    /* Background Gradients */
+    --bg-gradient-start: #e0e7ff;
+    /* Indigo 100 */
+    --bg-gradient-end: #f3e8ff;
+    /* Purple 100 */
+
+    --about-gradient-start: #1e1b4b;
+    /* Indigo 950 */
+    --about-gradient-end: #3730a3;
+    /* Indigo 800 */
+
+    /* Typography Colors */
+    --text-main: #111827;
+    /* Gray 900 */
+    --text-muted: #6b7280;
+    /* Gray 500 */
+    --text-light: #ffffff;
+    --text-about-muted: #c7d2fe;
+    /* Indigo 200 */
+
+    /* Glassmorphism Variables */
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --border-color: rgba(255, 255, 255, 0.5);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --input-border: #d1d5db;
+    /* Gray 300 */
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    --glass-blur: blur(16px);
+
+    /* Animations */
+    --transition-speed: 0.3s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: var(--text-main);
+    background-color: var(--bg-gradient-start);
+    /* Fallback */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Split Layout Container --- */
+.split-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* --- Left Side: About Section --- */
+.about-section {
+    width: 50%;
+    background: linear-gradient(135deg, var(--about-gradient-start) 0%, var(--about-gradient-end) 100%);
+    color: var(--text-light);
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle background overlay to make it visually richer */
+.about-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at top right, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.04) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.about-content {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    margin: auto 0;
+}
+
+.about-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.025em;
+    color: var(--text-light);
+}
+
+.value-prop {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--text-about-muted);
+    margin-bottom: 3rem;
+    max-width: 90%;
+}
+
+.feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon i {
+    font-size: 1.25rem;
+    color: #a5b4fc;
+    /* Indigo 300 */
+}
+
+.feature-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-text strong {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--text-light);
+}
+
+.feature-text span {
+    font-size: 0.95rem;
+    color: var(--text-about-muted);
+    line-height: 1.5;
+}
+
+.about-footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 3rem;
+}
+
+.learn-more-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-speed) ease;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+.learn-more-link:hover {
+    gap: 0.75rem;
+    border-bottom: 2px solid var(--text-light);
+}
+
+/* --- Right Side: Login Section --- */
+.login-section {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* --- Glassmorphism Card (Restored from existing) --- */
+.login-card {
+    background: var(--card-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.025em;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper .icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 2.75rem;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-main);
+    transition: all var(--transition-speed) ease;
+}
+
+input::placeholder {
+    color: #9ca3af;
+}
+
+#password {
+    padding-right: 2.75rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px var(--primary-focus-ring);
+    background: #ffffff;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: color var(--transition-speed) ease;
+}
+
+.toggle-password:hover {
+    color: var(--text-main);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: 0.6rem;
+}
+
+.forgot-password a,
+.login-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all var(--transition-speed) ease;
+}
+
+.forgot-password a:hover,
+.login-footer a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.sign-in-btn {
+    width: 100%;
+    padding: 0.875rem;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+}
+
+.sign-in-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px -1px rgba(79, 70, 229, 0.3);
+}
+
+.sign-in-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px -1px rgba(79, 70, 229, 0.2);
+}
+
+.sign-in-btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 968px) {
+    .split-layout {
+        flex-direction: column;
+    }
+
+    .login-section {
+        width: 100%;
+        order: 1;
+        /* Keep login form as priority */
+        padding: 4rem 1.5rem;
+        min-height: 100vh;
+        /* Make it take full screen alone initially */
+    }
+
+    .about-section {
+        width: 100%;
+        order: 2;
+        /* Move below login card */
+        padding: 4rem 2rem;
+    }
+
+    .about-content h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .login-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .about-section {
+        padding: 3rem 1.5rem;
+    }
+
+    .about-content h1 {
+        font-size: 2.25rem;
+    }
+
+    .feature-list li {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}

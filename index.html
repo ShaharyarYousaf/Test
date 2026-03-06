@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Dashboard Login</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="split-layout">
+
+        <!-- Left Side: About Panel -->
+        <div class="about-section">
+            <div class="about-content">
+                <h1>Supercharge Your Workflow</h1>
+                <p class="value-prop">
+                    Our powerful SaaS platform provides all the tools you need to manage your business efficiently.
+                    Experience seamless integration, real-time analytics, and unparalleled performance designed for
+                    modern teams.
+                </p>
+
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+                        <div class="feature-text">
+                            <strong>Secure by Design</strong>
+                            <span>Enterprise-grade security protocols to keep your data safe.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
+                        <div class="feature-text">
+                            <strong>Lightning Fast</strong>
+                            <span>Optimized performance with zero-latency data syncing.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                        <div class="feature-text">
+                            <strong>Global Access</strong>
+                            <span>Manage your projects from anywhere in the world on any device.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="about-footer">
+                <a href="#learn-more" class="learn-more-link">Learn More about our platform <i
+                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="login-section">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to your SaaS dashboard</p>
+                    </div>
+
+                    <form class="login-form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope icon" aria-hidden="true"></i>
+                                <input type="email" id="email" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock icon" aria-hidden="true"></i>
+                                <input type="password" id="password" placeholder="••••••••" required>
+                                <!-- Show/Hide Password Toggle -->
+                                <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="forgot-password">
+                                <a href="#">Forgot Password?</a>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="sign-in-btn">Sign In</button>
+                    </form>
+
+                    <div class="login-footer">
+                        <p>Don't have an account? <a href="#">Create an Account</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script to handle the Show/Hide password toggle -->
+    <script>
+        const togglePassword = document.querySelector('.toggle-password');
+        const passwordInput = document.querySelector('#password');
+        const toggleIcon = document.querySelector('.toggle-password i');
+
+        togglePassword.addEventListener('click', function (e) {
+            // Prevent form submission if toggle happens within form (button is type=button, so it shouldn't, but explicitly safe)
+            e.preventDefault();
+
+            // Toggle the type attribute
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Toggle the icon visuals
+            toggleIcon.classList.toggle('fa-eye');
+            toggleIcon.classList.toggle('fa-eye-slash');
+        });
+
+        // Smooth scrolling for the Learn More link
+        document.querySelector('.learn-more-link').addEventListener('click', function (e) {
+            e.preventDefault();
+            // In a real app, this might navigate to a marketing page.
+            // For now, we'll demonstrate functionality by logging
+            console.log('Navigate to marketing landing page...');
+            alert('Navigating to the About landing page!');
+        });
+    </script>
+</body>
+
+</html>
